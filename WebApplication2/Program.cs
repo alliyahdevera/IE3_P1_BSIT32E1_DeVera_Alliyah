@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using IE3_P1.Data;
 using Microsoft.Extensions.FileProviders;
+using IE3_P1.Repositories;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
 builder.Services.AddSwaggerGen();
 
 
