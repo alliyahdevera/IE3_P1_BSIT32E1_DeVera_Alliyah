@@ -30,9 +30,8 @@ namespace IE3_P1.DTO.Enrolments
             public int Id { get; set; }
             public string? Name { get; set; }
             public string? Email { get; set; }
-            public Gender Gender { get; set; }
+            public string? Gender { get; set; }
             public int CourseId { get; set; }
-            // ... any other Student details (navigation omitted)
         }
 
         public class CourseSummary

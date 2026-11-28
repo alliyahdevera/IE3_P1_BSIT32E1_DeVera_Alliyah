@@ -14,7 +14,7 @@ namespace IE3_P1.DTO.Students
         [StringLength(200)]
         public string? Email { get; set; }
 
-        public Gender? Gender { get; set; }
+        public string? Gender { get; set; }
 
         public int? CourseId { get; set; }
     }

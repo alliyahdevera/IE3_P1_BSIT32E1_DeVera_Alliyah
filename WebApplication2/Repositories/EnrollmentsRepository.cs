@@ -46,6 +46,12 @@ namespace IE3_P1.Repositories
 
         public async Task<CreateEnrollmentResponse> CreateAsync(CreateEnrollmentRequest dto)
         {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            if (!Enum.TryParse<Gender>(dto.Gender, true, out var parsedGender))
+            {
+                parsedGender = Gender.DoNotSpecify;
+            }
             // ⚠️ POST create: a student is NOT yet existing. The request carries student details
             //    (name, email, gender, ...) + courseId + subjectIds — NOT a studentId.
             // ⚠️ Student can ONLY be created here (in enrolment). No other code path may add a Student.
@@ -54,7 +60,7 @@ namespace IE3_P1.Repositories
             {
                 Name = dto.Name,
                 Email = dto.Email,
-                Gender = dto.Gender,
+                Gender = parsedGender,
                 CourseId = dto.CourseId
             };
             await _context.Students.AddAsync(student);
@@ -103,7 +109,7 @@ namespace IE3_P1.Repositories
                     Id = student.Id,
                     Name = student.Name,
                     Email = student.Email,
-                    Gender = student.Gender,
+                    Gender = student.Gender.ToString(),
                     CourseId = student.CourseId
                 },
 
@@ -130,9 +136,12 @@ namespace IE3_P1.Repositories
 
         public async Task DeleteAsync(int id)
         {
-            var enrollment = await _context.Enrollments.FindAsync(id);
+            var enrollment = await _context.Enrollments
+                .Include(e => e.Subjects)
+                .FirstOrDefaultAsync(e => e.Id == id);
             if (enrollment == null) throw new KeyNotFoundException($"Enrollment with Id {id} not found.");
 
+            enrollment.Subjects.Clear();
             _context.Enrollments.Remove(enrollment);
             await _context.SaveChangesAsync();
         }

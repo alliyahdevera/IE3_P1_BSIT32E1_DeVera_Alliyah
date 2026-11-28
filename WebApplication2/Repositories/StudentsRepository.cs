@@ -25,7 +25,7 @@ namespace IE3_P1.Repositories
                     Id = s.Id,
                     Name = s.Name,
                     Email = s.Email,
-                    Gender = s.Gender,
+                    Gender = s.Gender.ToString(),
                     CourseId = s.CourseId
                 })
                 .ToListAsync();
@@ -41,12 +41,12 @@ namespace IE3_P1.Repositories
                 Id = student.Id,
                 Name = student.Name,
                 Email = student.Email,
-                Gender = student.Gender,
+                Gender = student.Gender.ToString(),
                 CourseId = student.CourseId
             };
         }
 
-        public async Task<CreateStudentResponse> CreateAsync(CreateStudentRequest dto)
+        /*public async Task<CreateStudentResponse> CreateAsync(CreateStudentRequest dto)
         {
             var entity = new Student
             {
@@ -67,7 +67,7 @@ namespace IE3_P1.Repositories
                 Gender = entity.Gender,
                 CourseId = entity.CourseId
             };
-        }
+        }*/
 
         public async Task UpdateAsync(int id, UpdateStudentRequest dto)
         {
@@ -76,7 +76,10 @@ namespace IE3_P1.Repositories
 
             if (dto.Name != null) student.Name = dto.Name;
             if (dto.Email != null) student.Email = dto.Email;
-            if (dto.Gender.HasValue) student.Gender = dto.Gender.Value;
+            if (!string.IsNullOrWhiteSpace(dto.Gender) && Enum.TryParse<Gender>(dto.Gender, true, out var parsedGender))
+            {
+                student.Gender = parsedGender;
+            }
             if (dto.CourseId.HasValue) student.CourseId = dto.CourseId.Value;
 
             await _context.SaveChangesAsync();
@@ -86,7 +89,14 @@ namespace IE3_P1.Repositories
         {
             var student = await _context.Students.FindAsync(id);
             if (student == null) throw new KeyNotFoundException($"Student with Id {id} not found.");
-
+            var enrollments = await _context.Enrollments
+            .Include(e => e.Subjects)
+            .Where(e => e.StudentId == id)
+            .ToListAsync();
+                    foreach (var enrollment in enrollments)
+            {
+                enrollment.Subjects.Clear();
+            }
             _context.Students.Remove(student);
             await _context.SaveChangesAsync();
         }

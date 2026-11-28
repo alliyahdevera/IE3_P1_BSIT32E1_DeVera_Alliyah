@@ -18,7 +18,7 @@ namespace IE3_P1.DTO.Enrolments
         public string Email { get; set; } = default!;
 
         /// <summary>Gender of the not‑yet‑existing student (Male / Female / DoNotSpecify).</summary>
-        public Gender Gender { get; set; }
+        public string Gender { get; set; } = default!;
 
         [Required]
         public int CourseId { get; set; }
