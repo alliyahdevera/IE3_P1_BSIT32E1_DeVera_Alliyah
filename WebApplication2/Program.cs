@@ -25,6 +25,7 @@ builder.Services.AddControllers()
 //builder.Services.AddOpenApi();
 builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
 builder.Services.AddScoped<ISubjectsRepository, SubjectsRepository>();
+builder.Services.AddScoped<ICoursesRepository, CoursesRepository>();
 builder.Services.AddSwaggerGen();
 
 
