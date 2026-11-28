@@ -63,7 +63,8 @@ namespace IE3_P1.Controllers
             try
             {
                 await _repository.UpdateAsync(id, request);
-                return NoContent();
+                var updated = await _repository.GetByIdAsync(id);
+                return Ok(updated);
             }
             catch (KeyNotFoundException)
             {

@@ -15,7 +15,7 @@ namespace IE3_P1.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.34");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
 
             modelBuilder.Entity("IE3_P1.Data.Course", b =>
                 {
@@ -43,7 +43,7 @@ namespace IE3_P1.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Courses");
+                    b.ToTable("Courses", (string)null);
                 });
 
             modelBuilder.Entity("IE3_P1.Data.Enrollment", b =>
@@ -67,7 +67,7 @@ namespace IE3_P1.Migrations
 
                     b.HasIndex("StudentId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", (string)null);
                 });
 
             modelBuilder.Entity("IE3_P1.Data.Student", b =>
@@ -96,7 +96,7 @@ namespace IE3_P1.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", (string)null);
                 });
 
             modelBuilder.Entity("IE3_P1.Data.Subject", b =>
@@ -126,7 +126,7 @@ namespace IE3_P1.Migrations
 
                     b.HasIndex("EnrollmentId");
 
-                    b.ToTable("Subjects");
+                    b.ToTable("Subjects", (string)null);
                 });
 
             modelBuilder.Entity("IE3_P1.Data.Enrollment", b =>

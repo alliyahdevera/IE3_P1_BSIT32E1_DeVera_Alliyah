@@ -17,7 +17,6 @@ namespace IE3_P1.Data
         public string Email { get; set; } = default!;
 
         [Required]
-        [StringLength(20)]
         public Gender Gender { get; set; }
 
         public int CourseId { get; set; }

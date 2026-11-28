@@ -87,6 +87,7 @@ namespace IE3_P1.Repositories
 
             await _context.Enrollments.AddAsync(enrollment);
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
 
             // Create-enrolment response: enrolment + ALL subjects + single student + course.
             var course = await _context.Courses.FindAsync(enrollment.CourseId);   // Course.Id (+ name field)
