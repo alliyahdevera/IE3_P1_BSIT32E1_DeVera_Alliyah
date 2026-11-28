@@ -52,7 +52,7 @@ namespace IE3_P1.Repositories
             {
                 Name = dto.Name,
                 Email = dto.Email,
-                Gender = dto.Gender,
+                Gender =Enum.Parse<Gender>(dto.Gender),
                 CourseId = dto.CourseId
             };
 

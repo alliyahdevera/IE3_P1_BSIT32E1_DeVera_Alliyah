@@ -15,7 +15,8 @@ namespace IE3_P1.DTO.Students
         public string Email { get; set; } = default!;
 
         [Required]
-        public Gender Gender { get; set; }
+        [RegularExpression("^(Male|Female|DoNotSpecify)$", ErrorMessage = "Gender must be Male, Female or DoNotSpecify.")]
+        public string Gender { get; set; } = default!;
 
         public int CourseId { get; set; }
     }
