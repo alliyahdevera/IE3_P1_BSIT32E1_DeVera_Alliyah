@@ -10,7 +10,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<SqliteDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-//builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+
 
 // Allow hard-wired pages (http://localhost:8000) to call the API regardless of origin.
 builder.Services.AddCors(options =>
@@ -24,6 +24,7 @@ builder.Services.AddControllers()
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 //builder.Services.AddOpenApi();
 builder.Services.AddScoped<IStudentsRepository, StudentsRepository>();
+builder.Services.AddScoped<ISubjectsRepository, SubjectsRepository>();
 builder.Services.AddSwaggerGen();
 
 
